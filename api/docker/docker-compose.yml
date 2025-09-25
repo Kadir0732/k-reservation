@@ -1,0 +1,23 @@
+services:
+    postgre:
+        image: postgres
+        restart: always
+        shm_size: 128mb
+        ports:
+            - 5432:5432
+        environment:
+            POSTGRES_USER: kadir
+            POSTGRES_DB: K-Reservation
+            POSTGRES_PASSWORD: 1234
+        volumes:
+            - pgdata:/var/lib/postgresql/data
+    
+    adminer:
+        image: adminer
+        restart: always
+        ports:
+          - 8080:8080
+
+
+volumes:
+    pgdata:
